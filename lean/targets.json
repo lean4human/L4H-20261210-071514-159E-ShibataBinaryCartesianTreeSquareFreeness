@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071514-159E-ShibataBinaryCartesianTreeSquareFreeness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a one-sided infinite binary word $w\\colon\\mathbb{N}\\to\\{0,1\\}$ such that for every $i,h\\in\\mathbb{N}$ with $h\\ge 4$, the adjacent length-$h$ factors $w[i..i+h)$ and $w[i+h..i+2h)$ have distinct ordered Cartesian-tree shapes?",
+          "title": "Shibata et al.’s Conjecture on Binary Cartesian-Tree Squares of Length at Least Eight",
+          "value": "Table 1 reports a maximum binary word length of 29 at half-length threshold three. An infinite witness at threshold four would therefore determine the least half-length threshold for infinite binary Cartesian-tree square avoidance."
+        },
+        "zh": {
+          "statement": "是否存在一个单侧无限二元词 $w\\colon\\mathbb{N}\\to\\{0,1\\}$，使得对所有满足 $h\\ge 4$ 的 $i,h\\in\\mathbb{N}$，相邻的两个长度为 $h$ 的因子 $w[i..i+h)$ 和 $w[i+h..i+2h)$ 具有不同的有序笛卡尔树形状？",
+          "title": "Shibata 等人关于规避总长至少为 8 的二元笛卡尔树平方的猜想",
+          "value": "表 1 报告半长阈值为 3 时，符合规避条件的二元词最长为 29。若在阈值 4 下存在无限见证，就可确定无限二元词规避笛卡尔树平方所需的最小半长阈值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hiroki Shibata",
+          "Takuya Mieno",
+          "Dominik Köppl",
+          "Shunsuke Inenaga"
+        ],
+        "locator": "Table 2, printed p. 11 (PDF p. 11), Cartesian-Tree Equivalence, row σ = 2 and column ℓ = 4, the waved ∞ entry. Table 1, printed p. 2 (PDF p. 2), marks the same cell with ?. §2, printed p. 3 (PDF p. 3), defines the half-length threshold.",
+        "path": "README.md",
+        "prior_credit": "The four paper authors conjecture this case in Table 2. TrureTuring proves it at the cited commit in CartesianCode.shibata_binary_witness, with the leftmost-minimum convention of Park, Amir, Landau and Park.",
+        "revision": "80bff480fb2548dbc650b988751963331a7748c9",
+        "sha256": "7043eda9d68d5ca7e8c906943d81cbd42e197a9c08a2252a4fbfbbf88a0e768f"
+      },
+      "state": "preparing",
+      "target_digest": "5fae708a58c5dcda4e233bfc365ce5be4ba0705668cdbb1de74ec2bf68934011"
+    }
+  }
 }
