@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a one-sided infinite binary word $w\\colon\\mathbb{N}\\to\\{0,1\\}$",
+      "id": "one-infinite-binary-word",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ word : Nat → Bool, ∀ i h : Nat, 4 ≤ h →\n    ShibataCartesian.window word i h ≠ ShibataCartesian.window word (i + h) h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Compare the ordered tree shapes with vertex labels omitted.",
+      "id": "ordered-tree-shape",
+      "lean_fragment": "inductive ShibataCartesian.Shape where\n  | empty\n  | fork (left right : ShibataCartesian.Shape)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Cartesian tree of an empty factor is empty. For a nonempty factor, the root is the leftmost occurrence of its minimum symbol. Recursively build the left and right subtrees from the symbols before and after the root, respectively.",
+      "id": "leftmost-minimum",
+      "lean_fragment": "def ShibataCartesian.rightPath : Nat → ShibataCartesian.Shape\n  | 0 => .empty\n  | n + 1 => .fork .empty (ShibataCartesian.rightPath n)\n\n/-- Binary Cartesian tree with the leftmost minimum as root and false below true.\nThe ones before the first zero form a right path. An all-one list also forms a right path. -/\ndef ShibataCartesian.shape (word : List Bool) : ShibataCartesian.Shape :=\n  let root := word.idxOf false\n  if root < word.length then\n    .fork (ShibataCartesian.rightPath root)\n      (ShibataCartesian.shape (word.drop (root + 1)))\n  else\n    ShibataCartesian.rightPath word.length\ntermination_by word.length\ndecreasing_by simp [List.length_drop]; omega",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Positions start at $0$, and the alphabet has order $0<1$.",
+      "id": "index-origin-and-letter-order",
+      "lean_fragment": "def ShibataCartesian.shape (word : List Bool) : ShibataCartesian.Shape :=\n  let root := word.idxOf false\n  if root < word.length then\n    .fork (ShibataCartesian.rightPath root)\n      (ShibataCartesian.shape (word.drop (root + 1)))\n  else\n    ShibataCartesian.rightPath word.length\ntermination_by word.length\ndecreasing_by simp [List.length_drop]; omega\n\n/-- The shape of the factor of length h starting at position i. -/\ndef ShibataCartesian.window (word : Nat → Bool) (i h : Nat) : ShibataCartesian.Shape :=\n  ShibataCartesian.shape (List.ofFn (fun j : Fin h => word (i + j.val)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the adjacent length-$h$ factors $w[i..i+h)$ and $w[i+h..i+2h)$",
+      "id": "adjacent-half-open-factors",
+      "lean_fragment": "def ShibataCartesian.window (word : Nat → Bool) (i h : Nat) : ShibataCartesian.Shape :=\n  ShibataCartesian.shape (List.ofFn (fun j : Fin h => word (i + j.val)))\n\ndef wishpool_target_prop : Prop :=\n  ∃ word : Nat → Bool, ∀ i h : Nat, 4 ≤ h →\n    ShibataCartesian.window word i h ≠ ShibataCartesian.window word (i + h) h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $i,h\\in\\mathbb{N}$ with $h\\ge 4$",
+      "id": "half-length-threshold",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ word : Nat → Bool, ∀ i h : Nat, 4 ≤ h →\n    ShibataCartesian.window word i h ≠ ShibataCartesian.window word (i + h) h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Cartesian-tree square consists of two adjacent factors of equal positive length with identical shapes.",
+      "id": "avoidance-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ word : Nat → Bool, ∀ i h : Nat, 4 ≤ h →\n    ShibataCartesian.window word i h ≠ ShibataCartesian.window word (i + h) h",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-80bff480fb2548dbc650b988751963331a7748c9",
+  "reading": {
+    "en": {
+      "contribution": "The target states that one infinite binary word has different ordered Cartesian-tree shapes on every pair of consecutive equal-length factors whose common length is at least four. At every root the tree construction takes the leftmost minimum.",
+      "credit": "Hiroki Shibata, Takuya Mieno, Dominik Köppl and Shunsuke Inenaga proposed this case in the tables of Relaxation of Square-Freeness. Sung Gwan Park, Amihood Amir, Gad M. Landau and Kunsoo Park supplied the Cartesian-tree convention. Trureturing proved this binary threshold case in the cited formal declaration.",
+      "motivation": "The paper reports a maximum length of twenty-nine at half-length threshold three. An infinite binary witness at threshold four identifies the first threshold at which infinite Cartesian-tree square avoidance is possible over two letters.",
+      "statement": "Does there exist a one-sided infinite binary word $w\\colon\\mathbb{N}\\to\\{0,1\\}$ such that for every $i,h\\in\\mathbb{N}$ with $h\\ge 4$, the adjacent length-$h$ factors $w[i..i+h)$ and $w[i+h..i+2h)$ have distinct ordered Cartesian-tree shapes?",
+      "title": "Shibata et al.’s Conjecture on Binary Cartesian-Tree Squares of Length at Least Eight"
+    },
+    "zh": {
+      "contribution": "形式命题断言存在同一个无限二元词，使任意起点处的两个相邻等长因子在共同长度至少为四时具有不同的有序笛卡尔树形状。建树时在每一步取最左的最小字母作为根。",
+      "credit": "Hiroki Shibata、Takuya Mieno、Dominik Köppl 和 Shunsuke Inenaga 在论文《Relaxation of Square-Freeness》的表格中提出这一情形。Sung Gwan Park、Amihood Amir、Gad M. Landau 和 Kunsoo Park 给出了所引用的笛卡尔树约定。Trureturing 在所引形式化声明中证明了这个二元阈值情形。",
+      "motivation": "论文报告，半长阈值为三时，满足规避条件的二元词最长为二十九。若半长阈值为四时存在无限见证，就能确定二元词实现无限笛卡尔树平方规避所需的最小半长阈值。",
+      "statement": "是否存在一个单侧无限二元词 $w\\colon\\mathbb{N}\\to\\{0,1\\}$，使得对所有满足 $h\\ge 4$ 的 $i,h\\in\\mathbb{N}$，相邻的两个长度为 $h$ 的因子 $w[i..i+h)$ 和 $w[i+h..i+2h)$ 具有不同的有序笛卡尔树形状？",
+      "title": "Shibata 等人关于规避总长至少为 8 的二元笛卡尔树平方的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071514-159E-ShibataBinaryCartesianTreeSquareFreeness",
+  "review_scope": {
+    "boundary_cases": "The first index is zero and the first tested half-length is four. The empty list has empty shape and an all-one factor has a right path as its shape.",
+    "correspondence": {
+      "conclusion": "A single word makes the two adjacent, equal-length windows have different shapes for every allowed start and half-length.",
+      "correspondence": "Natural numbers index the word, booleans represent its letters, and each finite window lists its offsets in increasing order. The target compares the two windows at the starting position and one half-length later.",
+      "definitions": "Use zero-based half-open factors and compare ordered unlabeled binary tree shapes. Build each nonempty tree at its leftmost minimum and use the empty tree for the empty list.",
+      "hypotheses": "The word is one-sided and uses a binary ordered alphabet. Each start is natural and each tested half-length is at least four.",
+      "reviewer": "site-review-f2ABWbtGktY4C92dzxT0mj7ayS76dwEtTrVE-4ZjYFM",
+      "scope": "This audit covers the binary threshold-four existence case in the original paper, with the tie convention from its reference eight. The finite threshold-three maximum is motivation, and the later Trureturing witness is prior solution credit.",
+      "source_statement": "Table One lists the binary Cartesian-tree case at threshold four as open. Table Two records an experimentally motivated conjecture that an infinite word exists in that same cell."
+    },
+    "dependencies": "Section Two sets the factor and cutoff conventions, and the Cartesian-tree panel cites Park and coauthors for the tree model. The frozen proposition computes tree shapes directly.",
+    "domains": "The witness is a total map from natural indices to the two ordered symbols. Factors are finite lists, and shapes are ordered unlabeled binary trees.",
+    "nonvacuity": "Admissible pairs exist at every starting position. A constant word already fails at half-length four, since both adjacent factors have the same tree.",
+    "preparer": "site-publication-80bff480fb2548dbc650b988751963331a7748c9",
+    "reviewer": "site-review-f2ABWbtGktY4C92dzxT0mj7ayS76dwEtTrVE-4ZjYFM",
+    "source_sha256": "7043eda9d68d5ca7e8c906943d81cbd42e197a9c08a2252a4fbfbbf88a0e768f",
+    "target_digest": "5fae708a58c5dcda4e233bfc365ce5be4ba0705668cdbb1de74ec2bf68934011"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hiroki Shibata",
+      "Takuya Mieno",
+      "Dominik Köppl",
+      "Shunsuke Inenaga"
+    ],
+    "locator": "Table 2, printed p. 11 (PDF p. 11), Cartesian-Tree Equivalence, row σ = 2 and column ℓ = 4, the waved ∞ entry. Table 1, printed p. 2 (PDF p. 2), marks the same cell with ?. §2, printed p. 3 (PDF p. 3), defines the half-length threshold.",
+    "path": "README.md",
+    "prior_credit": "The four paper authors conjecture this case in Table 2. TrureTuring proves it at the cited commit in CartesianCode.shibata_binary_witness, with the leftmost-minimum convention of Park, Amir, Landau and Park.",
+    "revision": "80bff480fb2548dbc650b988751963331a7748c9",
+    "sha256": "7043eda9d68d5ca7e8c906943d81cbd42e197a9c08a2252a4fbfbbf88a0e768f"
+  },
+  "source_digest": "7043eda9d68d5ca7e8c906943d81cbd42e197a9c08a2252a4fbfbbf88a0e768f",
+  "sources": {
+    "README.md": {
+      "sha256": "7043eda9d68d5ca7e8c906943d81cbd42e197a9c08a2252a4fbfbbf88a0e768f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nShibata, Mieno, Köppl and Inenaga, arXiv:2607.00674v2.\nTables 1 and 2, Cartesian-Tree Equivalence, alphabet size 2 and threshold 4.\n-/\n\n/-- Ordered binary-tree shapes with no vertex labels. -/\ninductive ShibataCartesian.Shape where\n  | empty\n  | fork (left right : ShibataCartesian.Shape)\n\ndef ShibataCartesian.rightPath : Nat → ShibataCartesian.Shape\n  | 0 => .empty\n  | n + 1 => .fork .empty (ShibataCartesian.rightPath n)\n\n/-- Binary Cartesian tree with the leftmost minimum as root and false below true.\nThe ones before the first zero form a right path. An all-one list also forms a right path. -/\ndef ShibataCartesian.shape (word : List Bool) : ShibataCartesian.Shape :=\n  let root := word.idxOf false\n  if root < word.length then\n    .fork (ShibataCartesian.rightPath root)\n      (ShibataCartesian.shape (word.drop (root + 1)))\n  else\n    ShibataCartesian.rightPath word.length\ntermination_by word.length\ndecreasing_by simp [List.length_drop]; omega\n\n/-- The shape of the factor of length h starting at position i. -/\ndef ShibataCartesian.window (word : Nat → Bool) (i h : Nat) : ShibataCartesian.Shape :=\n  ShibataCartesian.shape (List.ofFn (fun j : Fin h => word (i + j.val)))\n\ndef wishpool_target_prop : Prop :=\n  ∃ word : Nat → Bool, ∀ i h : Nat, 4 ≤ h →\n    ShibataCartesian.window word i h ≠ ShibataCartesian.window word (i + h) h\n",
+    "state": "preparing",
+    "target_digest": "5fae708a58c5dcda4e233bfc365ce5be4ba0705668cdbb1de74ec2bf68934011"
+  },
+  "target_id": "proposition"
+}
