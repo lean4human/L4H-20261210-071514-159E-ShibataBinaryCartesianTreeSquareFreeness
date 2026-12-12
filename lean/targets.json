@@ -24,6 +24,30 @@
           "value": "表 1 报告半长阈值为 3 时，符合规避条件的二元词最长为 29。若在阈值 4 下存在无限见证，就可确定无限二元词规避笛卡尔树平方所需的最小半长阈值。"
         }
       },
+      "review": {
+        "boundary_cases": "The first index is zero and the first tested half-length is four. The empty list has empty shape and an all-one factor has a right path as its shape.",
+        "correspondence": {
+          "conclusion": "A single word makes the two adjacent, equal-length windows have different shapes for every allowed start and half-length.",
+          "correspondence": "Natural numbers index the word, booleans represent its letters, and each finite window lists its offsets in increasing order. The target compares the two windows at the starting position and one half-length later.",
+          "definitions": "Use zero-based half-open factors and compare ordered unlabeled binary tree shapes. Build each nonempty tree at its leftmost minimum and use the empty tree for the empty list.",
+          "hypotheses": "The word is one-sided and uses a binary ordered alphabet. Each start is natural and each tested half-length is at least four.",
+          "reviewer": "site-review-f2ABWbtGktY4C92dzxT0mj7ayS76dwEtTrVE-4ZjYFM",
+          "scope": "This audit covers the binary threshold-four existence case in the original paper, with the tie convention from its reference eight. The finite threshold-three maximum is motivation, and the later Trureturing witness is prior solution credit.",
+          "source_statement": "Table One lists the binary Cartesian-tree case at threshold four as open. Table Two records an experimentally motivated conjecture that an infinite word exists in that same cell."
+        },
+        "dependencies": "Section Two sets the factor and cutoff conventions, and the Cartesian-tree panel cites Park and coauthors for the tree model. The frozen proposition computes tree shapes directly.",
+        "domains": "The witness is a total map from natural indices to the two ordered symbols. Factors are finite lists, and shapes are ordered unlabeled binary trees.",
+        "evidence": {
+          "audit_sha256": "2390da79b500f8131015d82ebe19d9018dc07c421099f59fff5f35e4ea91d1c2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a2096cc4a421ed1fe18ba5fc9d2dc48edb38befd1a7d72bf857eea64b8e79931"
+        },
+        "nonvacuity": "Admissible pairs exist at every starting position. A constant word already fails at half-length four, since both adjacent factors have the same tree.",
+        "preparer": "site-publication-80bff480fb2548dbc650b988751963331a7748c9",
+        "reviewer": "site-review-f2ABWbtGktY4C92dzxT0mj7ayS76dwEtTrVE-4ZjYFM",
+        "source_sha256": "7043eda9d68d5ca7e8c906943d81cbd42e197a9c08a2252a4fbfbbf88a0e768f",
+        "target_digest": "5fae708a58c5dcda4e233bfc365ce5be4ba0705668cdbb1de74ec2bf68934011"
+      },
       "source": {
         "authors": [
           "Hiroki Shibata",
@@ -37,7 +61,7 @@
         "revision": "80bff480fb2548dbc650b988751963331a7748c9",
         "sha256": "7043eda9d68d5ca7e8c906943d81cbd42e197a9c08a2252a4fbfbbf88a0e768f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5fae708a58c5dcda4e233bfc365ce5be4ba0705668cdbb1de74ec2bf68934011"
     }
   }
