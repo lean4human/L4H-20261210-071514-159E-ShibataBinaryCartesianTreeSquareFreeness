@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Position zero is included, and the natural-number domain supplies all later positions without a terminal endpoint.",
+      "clause": "one-infinite-binary-word",
+      "conclusion": "One binary word must satisfy the avoidance condition at every admissible position and half-length simultaneously.",
+      "definitions": "A total function on natural numbers represents a one-sided infinite word, with false and true denoting zero and one.",
+      "dependencies": "The word domain and quantifier order appear directly in the target. Table Two explains the infinite word interpretation.",
+      "hypotheses": "The binary alphabet is fixed and the existential quantifier ranges over words on that alphabet without a construction hypothesis.",
+      "nonvacuity": "Total binary words are available as objects, and a constant word fails avoidance because its two length-four factors agree.",
+      "quantifiers": "The existential quantifier binds one word before the universal quantifiers over starting position and half-length.",
+      "scope_and_credit": "The four paper authors conjecture existence in the binary Cartesian-tree cell at half-length threshold four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty shape is distinct from any fork, and an empty left child or right child retains its own position.",
+      "clause": "ordered-tree-shape",
+      "conclusion": "Two shapes agree precisely as ordered rooted trees with the same recursive left and right structure.",
+      "definitions": "The empty constructor represents the empty tree and the fork constructor retains both child positions without storing labels.",
+      "dependencies": "The datatype represents ordinary ordered tree structure, as used by the Cartesian-tree equivalence referenced in Table One.",
+      "hypotheses": "The tree is computed on a finite binary list and the two ordered child positions are meaningful even if one is empty.",
+      "nonvacuity": "A root with only a left child and a root with only a right child are different values of the shape type.",
+      "quantifiers": "Shape equality is the comparison used for both factors at each start and each admissible half-length.",
+      "scope_and_credit": "Park, Amir, Landau and Park supply the Cartesian-tree model cited by Shibata and colleagues in Table One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty list gives an empty right path. A nonempty all-one list selects its first letter at each recursive step.",
+      "clause": "leftmost-minimum",
+      "conclusion": "When a zero is present the code places the right path of the prefix on the left and the shape after the root on the right.",
+      "definitions": "The first false entry is the leftmost minimum if a zero is present. Its all-true prefix forms a right path.",
+      "dependencies": "The recursion decreases the list length after dropping the prefix and root. The leftmost tie convention comes from reference eight.",
+      "hypotheses": "The two letters are ordered with zero below one. Index lookup reaches the list length if the list has no zero.",
+      "nonvacuity": "The definition covers factors with a zero at either end and factors with repeated zeros or repeated ones.",
+      "quantifiers": "The rule applies at every nonempty recursive factor, with one empty-tree base case.",
+      "scope_and_credit": "Park and coauthors give the tie convention. The binary specialization in the frozen target preserves it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The offsets for length four are zero through three. At start zero the window begins with the first letter.",
+      "clause": "index-origin-and-letter-order",
+      "conclusion": "The first factor entry is the word value at the chosen start, and its later entries preserve the original order.",
+      "definitions": "The finite offset type enumerates a factor in index order. The shape function uses false for the lower symbol.",
+      "dependencies": "Section Two supplies zero-based indexing. The preceding shape definition implements the stated order through first-false lookup.",
+      "hypotheses": "The alphabet has two ordered symbols. There are no extra restrictions on index origin, recurrence or periodicity.",
+      "nonvacuity": "Any natural start has a complete finite window because the binary word is total on the natural numbers.",
+      "quantifiers": "All natural starts are in range, and offsets are enumerated from zero to one below the chosen length.",
+      "scope_and_credit": "The particular names of the binary letters match Section Two and preserve the order needed for Cartesian trees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shared boundary index belongs only to the right factor, and its right endpoint is excluded.",
+      "clause": "adjacent-half-open-factors",
+      "conclusion": "The compared windows cover precisely the two consecutive equal-length halves of the candidate square.",
+      "definitions": "The finite offsets give half-open windows. The second window starts at the excluded endpoint of the first.",
+      "dependencies": "Section Two gives the half-open convention and the length rule. The target constructs both windows with the same definition.",
+      "hypotheses": "The half-length is at least four, so both factors are nonempty and their interval expressions are defined.",
+      "nonvacuity": "At start zero and half-length four the windows are the first four and the next four positions.",
+      "quantifiers": "Both factors use the same universally quantified half-length at the same universally quantified starting position.",
+      "scope_and_credit": "This choice of consecutive factors implements the square test in the Cartesian-tree panel of the source tables.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Half-length four is included. The guard imposes no avoidance obligation at half-lengths zero through three.",
+      "clause": "half-length-threshold",
+      "conclusion": "The theorem excludes squares with every half-length at or above four, giving the inclusive total cutoff of eight.",
+      "definitions": "The paper measures the cutoff by whole-square length. Two halves of length four give the first whole length of eight.",
+      "dependencies": "Section Two defines the cutoff as at least twice the threshold. The original binary cell selects threshold four.",
+      "hypotheses": "The only implication premise is the lower bound on half-length. It puts no upper bound on either length or start.",
+      "nonvacuity": "The lower bound is met by four itself and by arbitrarily large half-lengths, at every natural starting position.",
+      "quantifiers": "For every start and every natural half-length, the inequality is required whenever that half-length is at least four.",
+      "scope_and_credit": "The finite maximum at half-length threshold three is a separate contextual result reported by the original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal words give equal trees, and different words can also share a tree. Both kinds of matching halves are excluded.",
+      "clause": "avoidance-direction",
+      "conclusion": "The shape inequality rules out the square at each admissible pair, which proves the positive existence statement.",
+      "definitions": "An equal ordered tree shape for the two adjacent factors is exactly the equivalence used to define the square.",
+      "dependencies": "Both target shapes are computed by the frozen definitions. The prior solution supplies existence in the same direction.",
+      "hypotheses": "The common half-length is positive because it is at least four. The two windows are taken from the same word.",
+      "nonvacuity": "The comparison has content because identical constant-letter halves would be squares at every admissible start.",
+      "quantifiers": "For the one existentially chosen word, every adjacent pair at an admissible start and length is tested for equality.",
+      "scope_and_credit": "The conjecture belongs to the four paper authors. Trureturing supplies the independently cited formal solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a2096cc4a421ed1fe18ba5fc9d2dc48edb38befd1a7d72bf857eea64b8e79931",
+  "repository": "lean4human/L4H-20261210-071514-159E-ShibataBinaryCartesianTreeSquareFreeness",
+  "reviewer_operation": "site-review-f2ABWbtGktY4C92dzxT0mj7ayS76dwEtTrVE-4ZjYFM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Table One and Table Two identify the same binary Cartesian-tree case at threshold four. The source defines the length cutoff on the entire square, so the checked statement tests each adjacent pair of equal-length factors at every start and every half-length at least four. The frozen target keeps the existential word outside those universal quantifiers, builds ordered shapes with the leftmost-minimum convention, and asserts shape inequality. The source asks for existence and the fixed proposition presents the same existence claim. The four source authors receive conjecture credit and the later formal solution has separate credit.",
+  "source_digest": "7043eda9d68d5ca7e8c906943d81cbd42e197a9c08a2252a4fbfbbf88a0e768f",
+  "target_id": "proposition"
+}
